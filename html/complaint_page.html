@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title></title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Double+Ink:wght@100..900&family=Caveat:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="flex items-center justify-center h-screen">
+    <div class="flex flex-col border border-white bg-[#fdfbd4] p-10 rounded-lg shadow-[0_0_10px_gray]">
+      <div class="flex flew-row gap-2 items-center">
+        <div class="">
+          <svg class="fill-current text-red-600 " xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#e3e3e3"><path d="M479.89-263q22.49 0 37.8-15.39 15.31-15.4 15.31-37.5Q533-338 517.79-354q-15.2-16-37.68-16t-37.8 15.89q-15.31 15.9-15.31 38 0 22.11 15.21 37.61 15.2 15.5 37.68 15.5ZM434.5-412h91v-282h-91v282ZM320-95 95-319.76V-640l224.76-225H640l225 224.76V-320L640.24-95H320Z"/></svg> 
+        </div>
+        <div class="font-[700] text-2xl font-['Montserrat'] text-red-500">
+          New Report
+        </div>
+      </div>
+      <div class="fill-current text-gray-800">
+        <form action="" class="grid grid-cols-2 gap-4 p-3">
+          <div class="flex items-center gap-3">
+            <label class="w-30 font-medium" for="">Privacy</label>
+            <select value="" class="flex-1 border rounded-md px-3 py-1 bg-gray-200">
+              <option name="" id="">Private</option>
+              <option name="" id="">Public</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="w-30 font-medium" for="">Name</label>
+            <input type="text" value="Rumpa" readonly class="flex-1 border rounded-md px-3 py-1 bg-gray-200">
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="w-30 font-medium" for="">Department</label>
+            <input type="text" value="CSE" readonly class="flex-1 border rounded-md px-3 py-1 bg-gray-200">
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="w-30 font-medium" for="">Student ID</label>
+            <input type="text" value="2203109" readonly class="flex-1 border rounded-md px-3 py-1 bg-gray-200">
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="w-30 font-medium" for="">Issue Date</label>
+            <input type="Date" value="12/03/2025" class="flex-1 border rounded-md px-3 py-1 bg-gray-200">
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="w-30 font-medium" for="">Issue Type</label>
+            <select value="" class="flex-1 border rounded-md px-3 py-1 bg-gray-200">
+              <option name="" id="">--Select Category--</option>
+              <option name="" id="">Electrical</option>
+              <option name="" id="">Technical</option>
+              <option name="" id="">IT</option>
+              <option name="" id="">Faaahhh</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-3 col-span-2">
+            <label class="w-30 font-medium" for="">Location</label>
+            <input type="text" class="flex-1 border rounded-md px-3 py-1 bg-gray-200">
+          </div>
+          <div class="flex flex-col gap-3 col-span-2">
+            <label class="w-40 font-medium" for="">Description</label>
+             <textarea class="border rounded-md px-3 py-2 h-30 bg-gray-200 resize-none"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="flex items-center gap-2 pl-3 text-gray-800 bg-indigo-400 w-70 h-8 rounded">
+    <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#e3e3e3">
+    <path d="M422-422.5H176v-116h246v-246h116v246h246v116H538v246H422v-246Z"/>
+    </svg>
+      <button class="bg-white h-6 px-2 rounded">Choose file</button>
+      <p>No file chosen</p>
+    </div>
+      <div class="col-span-2 flex justify-end mt-3">
+      <button class="bg-red-600 fill-current  text-white h-9 w-25 rounded-md">
+        Submit
+      </button>
+      </div>
+    </div>
+    
+    <script></script>
+  </body>
+</html>

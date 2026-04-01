@@ -1,0 +1,90 @@
+.login-page{
+  display: flex;
+  margin: 0px;
+  padding: 0px;
+  font-family: 'Manrope', Arial;
+}
+.login-left-section{
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.heading{
+  padding-left: 150px;
+  margin-top: 200px;
+  justify-content: center;
+  font-size: 23px;
+  margin-bottom: 9px;
+}
+.sub-heading{
+  padding-left: 135px;
+  margin-top: 0px;
+  font-size: 15px;
+  margin-bottom: 20px;
+  color: gray;
+}
+.email-text{
+   padding-left: 80px;
+   margin-bottom: 5px;
+   color: #0b1730cc;
+   font-weight: 600;
+   
+}
+.email-textbox{
+  margin-left: 80px;
+  height: 35px;
+  width: 350px;
+  margin-bottom: 15px;
+  padding-left: 8px;
+  border: 1px solid rgb(202, 200, 200);
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.password-text{
+    padding-left: 80px;
+    margin-bottom: 5px;
+    color: #0b1730cc;
+    font-weight: 550;
+}
+.password-textbox{
+  margin-left: 80px;
+  height: 35px;
+  width: 350px;
+  margin-bottom: 25px;
+  padding-left: 8px;
+  border: 1px solid rgb(202, 200, 200);
+  border-radius: 5px;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+ .login-button{
+  font-size: 18px;
+  margin-left: 80px;
+  height: 36px;
+  width: 365px;
+  text-align: center;
+  border: 1px solid rgb(128, 126, 126);
+  border-radius: 5px;
+  margin-bottom: 18px;
+  background-color: #0b1730cc;
+  color: white;
+}
+.forgot-password{
+  display: block;
+margin-left: 195px;
+margin-bottom: 12px;
+color: #0b1730cc;
+font-weight: 600;
+
+
+}
+.donot-have-account{
+  margin-left: 150px;
+   color: gray;
+  font-weight: 600;
+
+}
+.signup-link{
+  color: #0b1730cc;
+}
