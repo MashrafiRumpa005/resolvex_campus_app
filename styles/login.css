@@ -16,18 +16,19 @@
   justify-content: center;
   font-size: 23px;
   margin-bottom: 9px;
+  color: #0f172a; /* slate-900 */
 }
 .sub-heading{
   padding-left: 135px;
   margin-top: 0px;
   font-size: 15px;
   margin-bottom: 20px;
-  color: gray;
+  color: #64748b; /* slate-500 */
 }
 .email-text{
    padding-left: 80px;
    margin-bottom: 5px;
-   color: #0b1730cc;
+   color: #1e293b; /* slate-800 */
    font-weight: 600;
    
 }
@@ -37,14 +38,19 @@
   width: 350px;
   margin-bottom: 15px;
   padding-left: 8px;
-  border: 1px solid rgb(202, 200, 200);
+  border: none;
   border-radius: 5px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.2s ease;
+}
+.email-textbox:focus {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 .password-text{
     padding-left: 80px;
     margin-bottom: 5px;
-    color: #0b1730cc;
+    color: #1e293b; /* slate-800 */
     font-weight: 550;
 }
 .password-textbox{
@@ -53,10 +59,14 @@
   width: 350px;
   margin-bottom: 25px;
   padding-left: 8px;
-  border: 1px solid rgb(202, 200, 200);
-  border-radius: 5px;
+  border: none;
   border-radius: 5px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.2s ease;
+}
+.password-textbox:focus {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
  .login-button{
   font-size: 18px;
@@ -64,27 +74,29 @@
   height: 36px;
   width: 365px;
   text-align: center;
-  border: 1px solid rgb(128, 126, 126);
+  border: 1px solid #2563eb; /* blue-600 */
   border-radius: 5px;
   margin-bottom: 18px;
-  background-color: #0b1730cc;
+  background-color: #2563eb; /* blue-600 */
   color: white;
+  transition: background-color 0.2s ease;
+}
+.login-button:hover {
+  background-color: #1d4ed8; /* blue-700 */
 }
 .forgot-password{
   display: block;
 margin-left: 195px;
 margin-bottom: 12px;
-color: #0b1730cc;
+color: #1e293b; /* slate-800 */
 font-weight: 600;
-
-
 }
 .donot-have-account{
   margin-left: 150px;
-   color: gray;
+   color: #64748b; /* slate-500 */
   font-weight: 600;
 
 }
 .signup-link{
-  color: #0b1730cc;
+  color: #2563eb; /* blue-600 */
 }
