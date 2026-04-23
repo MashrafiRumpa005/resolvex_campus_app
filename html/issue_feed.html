@@ -1,481 +1,352 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-<title>
-    Issue Feed
-</title>
-<style>
-  /* Modern sidebar styling */
-  .modern-sidebar {
-    background: #f5f5f5;
-    transition: all 0.3s ease;
-  }
-
-  .filter-card {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 1px solid rgba(143, 179, 217, 0.2);
-  }
-
-  .filter-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(143, 179, 217, 0.25);
-    border-color: rgba(143, 179, 217, 0.4);
-  }
-
-  .filter-title {
-    background: linear-gradient(135deg, #8fb3d9, #a9c0da);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-  }
-
-  .filter-label {
-    transition: all 0.2s ease;
-    padding: 8px 10px;
-    border-radius: 6px;
-  }
-
-  .filter-label:hover {
-    background: rgba(143, 179, 217, 0.1);
-    padding-left: 14px;
-  }
-
-  .filter-input {
-    accent-color: #8fb3d9;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-  }
-
-  .filter-input:checked {
-    transform: scale(1.2);
-  }
-
-  .filter-label:active .filter-input {
-    transform: scale(1.15);
-  }
-
-  /* Responsive layout */
-  .main-container {
-    display: flex;
-    height: 100vh;
-  }
-
-  .left-sidebar-wrapper {
-    display: flex;
-    width: 25%;
-    background: #f5f5f5;
-  }
-
-  .middle-wrapper {
-    display: flex;
-    flex-direction: column;
-    width: 50%;
-    background: white;
-  }
-
-  .right-sidebar-wrapper {
-    display: flex;
-    width: 25%;
-    background: #f5f5f5;
-  }
-
-  .sidebar-toggle-icon {
-    background: center/cover no-repeat;
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .sidebar-toggle-icon:hover {
-    transform: scale(1.1);
-  }
-
-  /* Tablet (768px - 1023px) */
-  @media (max-width: 1023px) {
-    .left-sidebar-wrapper {
-      width: 0;
-      overflow: hidden;
-      position: absolute;
-      left: 0;
-      top: 0;
-      height: 100%;
-      z-index: 30;
-      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
-    }
-
-    .left-sidebar-wrapper.open {
-      width: 70%;
-      max-width: 300px;
-    }
-
-    .middle-wrapper {
-      width: 100%;
-    }
-
-    .right-sidebar-wrapper {
-      width: 0;
-      overflow: hidden;
-      position: absolute;
-      right: 0;
-      top: 0;
-      height: 100%;
-      z-index: 30;
-      box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
-    }
-
-    .right-sidebar-wrapper.open {
-      width: 70%;
-      max-width: 300px;
-    }
-  }
-
-  /* Mobile (below 768px) */
-  @media (max-width: 767px) {
-    .main-container {
-      flex-direction: column;
-    }
-
-    .left-sidebar-wrapper {
-      width: 0;
-      overflow: hidden;
-      position: fixed;
-      left: 0;
-      top: 0;
-      height: 100vh;
-      z-index: 30;
-      background: #f5f5f5;
-    }
-
-    .left-sidebar-wrapper.open {
-      width: 70%;
-      max-width: 250px;
-    }
-
-    .middle-wrapper {
-      width: 100%;
-      height: 100%;
-    }
-
-    .right-sidebar-wrapper {
-      width: 0;
-      overflow: hidden;
-      position: fixed;
-      right: 0;
-      top: 0;
-      height: 100vh;
-      z-index: 30;
-      background: #f5f5f5;
-    }
-
-    .right-sidebar-wrapper.open {
-      width: 70%;
-      max-width: 250px;
-    }
-  }
-
-  .sidebar-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.4);
-    z-index: 20;
-  }
-
-  .sidebar-overlay.active {
-    display: block;
-  }
-
-  .search-bar-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 0;
-  }
-
-  .sidebar-btn {
-    background: #e0e0e0;
-    border: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 6px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    transition: all 0.2s ease;
-    color: #666;
-  }
-
-  .sidebar-btn:hover {
-    background: #d0d0d0;
-    transform: scale(1.05);
-  }
-
-  .close-btn {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background: transparent;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-    color: #666;
-    transition: transform 0.2s ease;
-  }
-
-  .close-btn:hover {
-    transform: scale(1.2);
-  }
-
-  @media (min-width: 1024px) {
-    .sidebar-btn {
-      display: none;
-    }
-  }
-</style>
+<title>Issue Feed</title>
+<link rel="stylesheet" href="../styles/issue_feed.css">
 </head>
-
 <body>
-  <!-- Overlay for sidebars -->
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-  <div class="main-container">
+<div class="layout">
 
-    <!-- Left Sidebar -->
-    <div class="left-sidebar-wrapper" id="leftSidebar">
-      <div class="modern-sidebar w-full h-full p-4 flex flex-col gap-4 border-r border-gray-200 overflow-y-auto">
-        <button class="close-btn" id="closeLeftSidebar">✕</button>
-
-  <!-- 🔹 Status Filter -->
-  <div class="filter-card p-5 rounded-xl shadow-lg">
-    <p class="filter-title text-sm font-bold mb-4 uppercase tracking-wide">📊 Status</p>
-
-    <div class="flex flex-col gap-3 text-sm">
-      <label class="filter-label flex items-center gap-3 cursor-pointer">
-        <input type="radio" name="status" class="filter-input w-4 h-4">
-        <span class="font-medium text-gray-700">All</span>
-      </label>
-
-      <label class="filter-label flex items-center gap-3 cursor-pointer">
-        <input type="radio" name="status" class="filter-input w-4 h-4">
-        <span class="font-medium text-gray-700">Pending</span>
-      </label>
-
-      <label class="filter-label flex items-center gap-3 cursor-pointer">
-        <input type="radio" name="status" class="filter-input w-4 h-4">
-        <span class="font-medium text-gray-700">In Progress</span>
-      </label>
-
-      <label class="filter-label flex items-center gap-3 cursor-pointer">
-        <input type="radio" name="status" class="filter-input w-4 h-4">
-        <span class="font-medium text-gray-700">Resolved</span>
-      </label>
-    </div>
-  </div>
-
-  <!-- 🔹 Category Filter -->
-  <div class="filter-card p-5 rounded-xl shadow-lg">
-    <p class="filter-title text-sm font-bold mb-4 uppercase tracking-wide">🏷️ Category</p>
-
-    <div class="flex flex-col gap-3 text-sm">
-      <label class="filter-label flex items-center gap-3 cursor-pointer">
-        <input type="checkbox" class="filter-input w-4 h-4">
-        <span class="font-medium text-gray-700">Electrical</span>
-      </label>
-
-      <label class="filter-label flex items-center gap-3 cursor-pointer">
-        <input type="checkbox" class="filter-input w-4 h-4">
-        <span class="font-medium text-gray-700">Water</span>
-      </label>
-
-      <label class="filter-label flex items-center gap-3 cursor-pointer">
-        <input type="checkbox" class="filter-input w-4 h-4">
-        <span class="font-medium text-gray-700">Internet</span>
-      </label>
-
-      <label class="filter-label flex items-center gap-3 cursor-pointer">
-        <input type="checkbox" class="filter-input w-4 h-4">
-        <span class="font-medium text-gray-700">Classroom</span>
-      </label>
-
-      <label class="filter-label flex items-center gap-3 cursor-pointer">
-        <input type="checkbox" class="filter-input w-4 h-4">
-        <span class="font-medium text-gray-700">Hostel</span>
-      </label>
-    </div>
-  </div>
-
-  <!-- 🔹 Sort -->
-  <div class="filter-card p-5 rounded-xl shadow-lg">
-    <p class="filter-title text-sm font-bold mb-4 uppercase tracking-wide">⬇️ Sort</p>
-
-    <div class="flex flex-col gap-3 text-sm">
-      <label class="filter-label flex items-center gap-3 cursor-pointer">
-        <input type="radio" name="sort" class="filter-input w-4 h-4">
-        <span class="font-medium text-gray-700">Newest</span>
-      </label>
-
-      <label class="filter-label flex items-center gap-3 cursor-pointer">
-        <input type="radio" name="sort" class="filter-input w-4 h-4">
-        <span class="font-medium text-gray-700">Oldest</span>
-      </label>
-    </div>
-  </div>
-
-      </div>
-    </div>
-
-    <!-- Middle Content -->
-    <div class="middle-wrapper">
-      <!-- Search Bar with Controls -->
-      <div class="bg-white p-4 border-b border-gray-200 sticky top-0 z-10">
-        <div class="search-bar-controls">
-          <button class="sidebar-btn" id="leftToggle" title="Toggle Filters">☰</button>
-          <input 
-            type="text" 
-            placeholder="Search issues..." 
-            class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-          <button class="sidebar-btn" id="rightToggle" title="Toggle Info">ℹ️</button>
+  <!-- LEFT SIDEBAR -->
+  <div class="left-sidebar" id="leftSidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2"  y="2"  width="6" height="6" rx="1.5" fill="white" opacity="0.9"/>
+            <rect x="10" y="2"  width="6" height="6" rx="1.5" fill="white" opacity="0.6"/>
+            <rect x="2"  y="10" width="6" height="6" rx="1.5" fill="white" opacity="0.6"/>
+            <rect x="10" y="10" width="6" height="6" rx="1.5" fill="white" opacity="0.3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">CampusDesk</div>
+          <div class="brand-sub">Issue Management</div>
         </div>
       </div>
+    </div>
 
-      <!-- Posts Container -->
-      <div class="flex-1 overflow-y-auto p-4">
-        <div class="flex flex-col gap-4">
+    <div class="filter-section">
+      <div class="filter-section-title">Status</div>
+      <div class="filter-item active">
+        <input type="radio" name="status" checked> <label>All Issues</label>
+      </div>
+      <div class="filter-item">
+        <input type="radio" name="status"> <label>Pending</label>
+        <div class="status-dot" style="background:#F59E0B"></div>
+      </div>
+      <div class="filter-item">
+        <input type="radio" name="status"> <label>In Progress</label>
+        <div class="status-dot" style="background:var(--blue-400)"></div>
+      </div>
+      <div class="filter-item">
+        <input type="radio" name="status"> <label>Resolved</label>
+        <div class="status-dot" style="background:var(--green-400)"></div>
+      </div>
+    </div>
 
-    <!-- Example Post -->
-    <div class="bg-white p-4 rounded-lg shadow-sm">
-      
-      <!-- Post Header -->
-      <div class="flex items-center justify-between mb-3">
-        <div class="flex items-center gap-3">
-          <!-- Profile Image -->
-          <img src="https://via.placeholder.com/40" alt="profile" class="w-10 h-10 rounded-full">
-          <!-- User Info -->
-          <div>
-            <p class="font-semibold text-gray-800">John Doe</p>
-            <p class="text-xs text-gray-500">Electrical • 2 hours ago</p>
+    <div class="filter-section">
+      <div class="filter-section-title">Category</div>
+      <div class="filter-item"><input type="checkbox"> <label>⚡ Electrical</label></div>
+      <div class="filter-item"><input type="checkbox"> <label>💧 Water</label></div>
+      <div class="filter-item"><input type="checkbox"> <label>📡 Internet</label></div>
+      <div class="filter-item"><input type="checkbox"> <label>🏫 Classroom</label></div>
+      <div class="filter-item"><input type="checkbox"> <label>🏠 Hostel</label></div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">Sort By</div>
+      <div class="filter-item active">
+        <input type="radio" name="sort" checked> <label>Newest First</label>
+      </div>
+      <div class="filter-item">
+        <input type="radio" name="sort"> <label>Oldest First</label>
+      </div>
+      <div class="filter-item">
+        <input type="radio" name="sort"> <label>Most Liked</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MIDDLE CONTENT -->
+  <div class="middle">
+    <div class="top-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" type="text" placeholder="Search issues by title, category, or building...">
+      </div>
+      <button class="new-issue-btn">
+        <span style="font-size:16px;line-height:1">+</span> New Issue
+      </button>
+    </div>
+
+    <div class="feed">
+
+      <!-- Post 1 -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-user">
+            <div class="avatar">JD</div>
+            <div>
+              <div class="post-user-name">John Doe</div>
+              <div class="post-meta"><span>Electrical</span> &nbsp;·&nbsp; 2 hours ago &nbsp;·&nbsp; Lab 302</div>
+            </div>
           </div>
+          <span class="status-badge status-pending">Pending</span>
         </div>
-        <!-- Status -->
-        <span class="text-xs font-semibold px-2 py-1 rounded-full 
-                     bg-yellow-100 text-yellow-800">Pending</span>
-      </div>
-
-      <!-- Post Description -->
-      <p class="text-gray-700 mb-3">
-        The ceiling fan in Lab 302 is not working. Please fix it as soon as possible.
-      </p>
-
-      <!-- Post Image (Optional) -->
-      <img src="https://via.placeholder.com/400x200" alt="issue" class="rounded-lg mb-3">
-
-      <!-- Post Actions -->
-      <div class="flex items-center justify-between text-sm text-gray-500">
-        <div class="flex items-center gap-4">
-          <button class="flex items-center gap-1 hover:text-indigo-500">
-            👍 Like <span>12</span>
-          </button>
-          <button class="flex items-center gap-1 hover:text-indigo-500">
-            👎 Dislike <span>1</span>
-          </button>
-          <button class="hover:text-indigo-500">Comment</button>
+        <div class="post-body">
+          The ceiling fan in Lab 302 is not working since yesterday morning. The room gets very hot during afternoon sessions. Please fix it as soon as possible.
         </div>
-        <span class="text-xs">3 comments</span>
-      </div>
-
-    </div>
-    <!-- 🔹 Repeat Post Card for multiple posts -->
-
-
-  <div class="flex flex-col gap-4">
- <div class="bg-white p-4 rounded-lg shadow-sm">
-    <div class="flex items-center justify-between mb-3">
-        <div class="flex items-center gap-3">
-             <img src="../assets/images/test1.jpg" alt="profile" class="w-10 h-10 rounded-full">
-             <div>
-            <p class="font-semibold text-gray-800">Mashrafi Maherin</p>
-            <p class="text-xs text-gray-500">Electrical • 2 hours ago</p>
+        <div class="post">
+        <img class="post-img" src="../assets/images/LoginPicture.jpeg" alt="issue">
+        </div>
+        <div class="post-actions">
+          <div class="action-group">
+            <button class="action-btn">👍 Like &nbsp;12</button>
+            <button class="action-btn">👎 Dislike &nbsp;1</button>
+            <button class="action-btn">💬 Comment</button>
           </div>
+          <span class="comment-count">3 comments</span>
         </div>
-          <span class="text-xs font-semibold px-2 py-1 rounded-full 
-                     bg-yellow-100 text-yellow-800">Pending</span>
-
-    </div>
-    <p class="text-gray-700 mb-3">
-        The ceiling fan in Lab 302 is not working. Please fix it as soon as possible.
-      </p>
-      <img src="../assets/images/LoginPicture.jpeg" alt="issue" class="w-full max-h-80 object-cover rounded-lg mb-3">
-      
-      <div class="flex items-center justify-between text-sm text-gray-500">
-        <div class="flex items-center gap-4">
-          <button class="flex items-center gap-1 hover:text-indigo-500">
-            👍 Like <span>12</span>
-          </button>
-          <button class="flex items-center gap-1 hover:text-indigo-500">
-            👎 Dislike <span>1</span>
-          </button>
-          <button class="hover:text-indigo-500">Comment</button>
-        </div>
-        <span class="text-xs">3 comments</span>
       </div>
 
- </div>
+      <!-- Post 2 -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-user">
+            <div class="avatar" style="background:var(--teal-50);color:var(--teal-400)">MM</div>
+            <div>
+              <div class="post-user-name">Mashrafi Maherin</div>
+              <div class="post-meta"><span>Water</span> &nbsp;·&nbsp; 5 hours ago &nbsp;·&nbsp; Hostel Block C</div>
+            </div>
+          </div>
+          <span class="status-badge status-progress">In Progress</span>
+        </div>
+        <div class="post-body">
+          Water supply in Hostel Block C has been irregular for 3 days. Cold water is not available in the morning, causing significant inconvenience to students.
+        </div>
+        <div class="post-actions">
+          <div class="action-group">
+            <button class="action-btn">👍 Like &nbsp;27</button>
+            <button class="action-btn">👎 Dislike &nbsp;0</button>
+            <button class="action-btn">💬 Comment</button>
+          </div>
+          <span class="comment-count">8 comments</span>
+        </div>
+      </div>
+
+      <!-- Post 3 -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-user">
+            <div class="avatar" style="background:var(--amber-50);color:var(--amber-400)">AK</div>
+            <div>
+              <div class="post-user-name">Anika Khan</div>
+              <div class="post-meta"><span>Internet</span> &nbsp;·&nbsp; Yesterday &nbsp;·&nbsp; Library</div>
+            </div>
+          </div>
+          <span class="status-badge status-resolved">Resolved</span>
+        </div>
+        <div class="post-body">
+          The Wi-Fi in the main library reading room is extremely slow, making it impossible to submit assignments or attend online classes. Speed drops below 1 Mbps.
+        </div>
+        <div class="post-actions">
+          <div class="action-group">
+            <button class="action-btn">👍 Like &nbsp;45</button>
+            <button class="action-btn">👎 Dislike &nbsp;2</button>
+            <button class="action-btn">💬 Comment</button>
+          </div>
+          <span class="comment-count">14 comments</span>
+        </div>
+      </div>
+
+    </div>
   </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div class="right-sidebar" id="rightSidebar">
+
+    <!-- Overview Stats -->
+    <div class="rs-section">
+      <div class="rs-section-title">Overview</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" style="color:#E24B4A">18</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" style="color:var(--blue-600)">7</div>
+          <div class="stat-label">In Progress</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" style="color:var(--green-400)">134</div>
+          <div class="stat-label">Resolved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">159</div>
+          <div class="stat-label">Total</div>
         </div>
       </div>
     </div>
 
-    <!-- Right Sidebar -->
-    <div class="right-sidebar-wrapper" id="rightSidebar">
-      <div class="modern-sidebar w-full h-full p-4 flex flex-col gap-4 border-l border-gray-200 overflow-y-auto bg-red-200">
-        <button class="close-btn" id="closeRightSidebar">✕</button>
-        <div class="flex-1">
-          Right Sidebar Info
+    <!-- Notifications -->
+    <div class="rs-section">
+      <div class="rs-section-title">
+        Notifications
+        <span style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:11px;background:var(--blue-600);color:white;padding:2px 7px;border-radius:10px;font-weight:600">3</span>
+          <span class="see-all">All</span>
+        </span>
+      </div>
+
+      <div class="notif-item unread">
+        <div class="notif-avatar" style="background:var(--blue-50);color:var(--blue-800)">
+          RA
+          <div class="notif-icon" style="background:var(--blue-600)">✓</div>
         </div>
+        <div class="notif-content">
+          <div class="notif-text"><strong>Admin Office</strong> marked your issue <em>"Broken projector in Room 201"</em> as resolved.</div>
+          <div class="notif-time">Just now</div>
+        </div>
+        <div class="unread-dot"></div>
+      </div>
+
+      <div class="notif-item unread">
+        <div class="notif-avatar" style="background:#FFF3CD;color:#856404">
+          SH
+          <div class="notif-icon" style="background:#F59E0B">💬</div>
+        </div>
+        <div class="notif-content">
+          <div class="notif-text"><strong>Sakib Hasan</strong> commented: <em>"I'm facing the same problem in Block D."</em></div>
+          <div class="notif-time">12 min ago</div>
+        </div>
+        <div class="unread-dot"></div>
+      </div>
+
+      <div class="notif-item unread">
+        <div class="notif-avatar" style="background:var(--teal-50);color:var(--teal-400)">
+          MT
+          <div class="notif-icon" style="background:var(--teal-400)">👍</div>
+        </div>
+        <div class="notif-content">
+          <div class="notif-text"><strong>Maintenance Team</strong> is reviewing your water supply complaint. Expected fix by Friday.</div>
+          <div class="notif-time">1 hour ago</div>
+        </div>
+        <div class="unread-dot"></div>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-avatar" style="background:var(--gray-50);color:var(--gray-600)">
+          RH
+          <div class="notif-icon" style="background:var(--gray-400)">👍</div>
+        </div>
+        <div class="notif-content">
+          <div class="notif-text"><strong>Rafi Hossain</strong> and <strong>12 others</strong> upvoted your library Wi-Fi issue.</div>
+          <div class="notif-time">Yesterday</div>
+        </div>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-avatar" style="background:#FBEAF0;color:#993556">
+          NR
+          <div class="notif-icon" style="background:#D4537E">📌</div>
+        </div>
+        <div class="notif-content">
+          <div class="notif-text"><strong>Admin</strong> pinned your post about the electrical fault in Lab 302.</div>
+          <div class="notif-time">2 days ago</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trending Categories -->
+    <div class="rs-section">
+      <div class="rs-section-title">
+        Trending Issues
+        <span class="see-all">This Week</span>
+      </div>
+
+      <div class="trend-item">
+        <div class="trend-rank top">1</div>
+        <div class="trend-icon" style="background:var(--amber-50)">⚡</div>
+        <div class="trend-info">
+          <div class="trend-name">Electrical</div>
+          <div class="trend-count">42 active issues</div>
+        </div>
+        <div class="trend-bar-wrap">
+          <div class="trend-bar-bg"><div class="trend-bar-fill" style="width:100%;background:var(--amber-200)"></div></div>
+        </div>
+      </div>
+
+      <div class="trend-item">
+        <div class="trend-rank top">2</div>
+        <div class="trend-icon" style="background:#EEF6FF">📡</div>
+        <div class="trend-info">
+          <div class="trend-name">Internet</div>
+          <div class="trend-count">35 active issues</div>
+        </div>
+        <div class="trend-bar-wrap">
+          <div class="trend-bar-bg"><div class="trend-bar-fill" style="width:83%"></div></div>
+        </div>
+      </div>
+
+      <div class="trend-item">
+        <div class="trend-rank top">3</div>
+        <div class="trend-icon" style="background:var(--teal-50)">💧</div>
+        <div class="trend-info">
+          <div class="trend-name">Water</div>
+          <div class="trend-count">28 active issues</div>
+        </div>
+        <div class="trend-bar-wrap">
+          <div class="trend-bar-bg"><div class="trend-bar-fill" style="width:67%;background:var(--teal-400)"></div></div>
+        </div>
+      </div>
+
+      <div class="trend-item">
+        <div class="trend-rank">4</div>
+        <div class="trend-icon" style="background:#F0F4F8">🏫</div>
+        <div class="trend-info">
+          <div class="trend-name">Classroom</div>
+          <div class="trend-count">19 active issues</div>
+        </div>
+        <div class="trend-bar-wrap">
+          <div class="trend-bar-bg"><div class="trend-bar-fill" style="width:45%"></div></div>
+        </div>
+      </div>
+
+      <div class="trend-item">
+        <div class="trend-rank">5</div>
+        <div class="trend-icon" style="background:#FFF4E6">🏠</div>
+        <div class="trend-info">
+          <div class="trend-name">Hostel</div>
+          <div class="trend-count">14 active issues</div>
+        </div>
+        <div class="trend-bar-wrap">
+          <div class="trend-bar-bg"><div class="trend-bar-fill" style="width:33%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Announcements -->
+    <div class="rs-section" style="border-bottom:none">
+      <div class="rs-section-title">Announcements</div>
+
+      <div class="announce-card">
+        <div class="announce-tag">📢 New</div>
+        <div class="announce-title">Scheduled Maintenance — April 15</div>
+        <div class="announce-sub">Electrical grid in blocks A–C will be offline from 9AM–1PM.</div>
+      </div>
+
+      <div class="announce-card">
+        <div class="announce-tag">🔧 Update</div>
+        <div class="announce-title">Internet Upgrade Complete</div>
+        <div class="announce-sub">Library Wi-Fi speed increased to 500 Mbps as of today.</div>
       </div>
     </div>
 
   </div>
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
+</div>
 
-  <script>
-    const leftToggle = document.getElementById('leftToggle');
-    const rightToggle = document.getElementById('rightToggle');
-    const leftSidebar = document.getElementById('leftSidebar');
-    const rightSidebar = document.getElementById('rightSidebar');
-    const overlay = document.getElementById('sidebarOverlay');
-    const closeLeftBtn = document.getElementById('closeLeftSidebar');
-    const closeRightBtn = document.getElementById('closeRightSidebar');
-
-    leftToggle.addEventListener('click', () => {
-      leftSidebar.classList.toggle('open');
-      overlay.classList.toggle('active');
-    });
-
-    rightToggle.addEventListener('click', () => {
-      rightSidebar.classList.toggle('open');
-      overlay.classList.toggle('active');
-    });
-
-    const closeSidebars = () => {
-      leftSidebar.classList.remove('open');
-      rightSidebar.classList.remove('open');
-      overlay.classList.remove('active');
-    };
-
-    closeLeftBtn.addEventListener('click', closeSidebars);
-    closeRightBtn.addEventListener('click', closeSidebars);
-    overlay.addEventListener('click', closeSidebars);
-
-    // Close sidebars when clicking on search input
-    document.querySelector('input[placeholder="Search issues..."]').addEventListener('focus', closeSidebars);
-  </script>
+<script src="../scripts/issue_feed.js"></script>
 </body>
+</html>
