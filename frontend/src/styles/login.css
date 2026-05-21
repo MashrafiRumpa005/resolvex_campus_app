@@ -1,0 +1,138 @@
+.login-page{
+  display: flex;
+  margin: 0px;
+  padding: 0px;
+  font-family: 'Manrope', Arial;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+.login-left-section{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40
+  
+  background-color: #ffffff;
+}
+.login-text {
+  width: 100%;
+  max-width: 380px;
+  margin-bottom: 30px;
+}
+.heading{
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #0f172a;
+  line-height: 1.2;
+}
+.sub-heading{
+  font-size: 15px;
+  margin-bottom: 0px;
+  color: #64748b;
+  line-height: 1.4;
+}
+.login-info {
+  width: 100%;
+  max-width: 380px;
+}
+.email-text{
+   margin-bottom: 8px;
+   color: #1e293b;
+   font-weight: 600;
+   font-size: 14px;
+}
+.email-textbox{
+  width: 100%;
+  height: 40px;
+  margin-bottom: 20px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.2s ease;
+  font-size: 14px;
+}
+.email-textbox:focus {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.password-text{
+    margin-bottom: 8px;
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 14px;
+}
+.password-textbox{
+  width: 100%;
+  height: 40px;
+  margin-bottom: 25px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.2s ease;
+  font-size: 14px;
+}
+.password-textbox:focus {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.login-button{
+  font-size: 16px;
+  width: 100%;
+  height: 40px;
+  text-align: center;
+  border: 1px solid #2563eb;
+  border-radius: 5px;
+  margin-bottom: 18px;
+  background-color: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.login-button:hover {
+  background-color: #1d4ed8;
+}
+.forgot-password{
+  display: block;
+  margin-bottom: 12px;
+  color: #1e293b;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+}
+.forgot-password:hover {
+  text-decoration: underline;
+}
+.donot-have-account{
+  color: #64748b;
+  font-weight: 600;
+  font-size: 14px;
+}
+.signup-link{
+  color: #2563eb;
+  text-decoration: none;
+}
+.signup-link:hover {
+  text-decoration: underline;
+}
+
+.login-right-section{
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  overflow: hidden;
+}
+
+.login-right-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
