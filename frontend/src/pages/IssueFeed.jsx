@@ -1,8 +1,10 @@
+import '../styles/issue_feed.css';
+
 function IssueFeed() {
   return (
     <div className="issue-feed-page">
       <div className="layout">
-        <div className="left-sidebar" id="leftSidebar">
+        <aside className="left-sidebar" id="leftSidebar">
           <div className="sidebar-header">
             <div className="sidebar-brand">
               <div className="brand-icon">
@@ -60,7 +62,7 @@ function IssueFeed() {
               <input type="radio" name="sort" /> <label>Most Liked</label>
             </div>
           </div>
-        </div>
+        </aside>
 
         <div className="middle">
           <div className="top-bar">
@@ -74,7 +76,7 @@ function IssueFeed() {
           </div>
 
           <div className="feed">
-            <div className="post-card">
+            <article className="post-card">
               <div className="post-header">
                 <div className="post-user">
                   <div className="avatar">JD</div>
@@ -88,18 +90,18 @@ function IssueFeed() {
               <div className="post-body">
                 The ceiling fan in Lab 302 is not working since yesterday morning. The room gets very hot during afternoon sessions. Please fix it as soon as possible.
               </div>
-              <div className="post">
+              <div className="post-media">
                 <img className="post-img" src="/assets/images/LoginPicture.jpeg" alt="issue" />
               </div>
               <div className="post-actions">
                 <div className="action-group">
-                  <button type="button" className="action-btn">👍 Like &nbsp;12</button>
-                  <button type="button" className="action-btn">👎 Dislike &nbsp;1</button>
+                  <button type="button" className="action-btn">👍 Like 12</button>
+                  <button type="button" className="action-btn">👎 Dislike 1</button>
                   <button type="button" className="action-btn">💬 Comment</button>
                 </div>
                 <span className="comment-count">3 comments</span>
               </div>
-            </div>
+            </article>
 
             <div className="post-card">
               <div className="post-header">

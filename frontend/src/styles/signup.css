@@ -1,12 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
 
-/* ─── Reset ─────────────────────────────────────────────── */
-*, *::before, *::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 /* ─── Tokens ─────────────────────────────────────────────── */
 :root {
   --bg:        #f4f3ef;
@@ -25,13 +18,11 @@
 }
 
 /* ─── Base ───────────────────────────────────────────────── */
-body {
-  min-height: 100vh;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 15px;
-  background: var(--bg);
-  color: var(--ink);
+.signup-page {
   display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #eef3f8 0%, #f9fbfd 100%);
 }
 
 /* ─── Layout ─────────────────────────────────────────────── */

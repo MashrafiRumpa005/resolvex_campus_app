@@ -4,32 +4,6 @@ function Home() {
   return (
     <div className="home-page">
       <div className="flex-grow relative">
-        <header className="absolute inset-x-0 top-0 z-50">
-          <nav aria-label="Global" className="flex items-center justify-between p-6 lg:px-8">
-            <div className="flex lg:flex-1">
-              <Link to="/" className="-m-1.5 p-1.5 flex items-center gap-2">
-                <img
-                  src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=blue&shade=600"
-                  alt="ResolveX logo"
-                  className="h-8 w-auto"
-                />
-                <span className="text-2xl font-bold text-blue-950 font-['Montserrat']">ResolveX</span>
-              </Link>
-            </div>
-            <div className="hidden lg:flex lg:gap-x-12">
-              <Link to="/" className="text-sm font-semibold text-blue-900 hover:text-blue-700 transition-colors">Overview</Link>
-              <Link to="/complaint" className="text-sm font-semibold text-blue-900 hover:text-blue-700 transition-colors">Reports</Link>
-              <Link to="/noticeboard" className="text-sm font-semibold text-blue-900 hover:text-blue-700 transition-colors">Notice</Link>
-              <Link to="/about" className="text-sm font-semibold text-blue-900 hover:text-blue-700 transition-colors">About</Link>
-            </div>
-            <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-              <Link to="/login" className="text-sm font-semibold text-blue-900 hover:text-blue-700 transition-colors">
-                Log in →
-              </Link>
-            </div>
-          </nav>
-        </header>
-
         <div className="relative isolate px-6 pt-14 lg:px-8">
           <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
             <div className="text-center">
@@ -61,15 +35,15 @@ function Home() {
             <Link to="/" className="flex items-center mb-6 sm:mb-0 space-x-3 group">
               <span className="self-center text-2xl font-bold text-blue-950">ResolveX</span>
             </Link>
-            <ul className="flex flex-wrap items-center gap-y-2 text-sm font-semibold text-blue-900/70">
+              <ul className="flex flex-wrap items-center gap-y-2 text-sm font-semibold text-blue-900/70">
               <li>
                 <Link to="/about" className="hover:text-blue-900 me-6 transition-colors">About</Link>
               </li>
               <li>
-                <a href="#" className="hover:text-blue-900 me-6 transition-colors">Privacy</a>
+                <Link to="/about" className="hover:text-blue-900 me-6 transition-colors">Privacy</Link>
               </li>
               <li>
-                <a href="#" className="hover:text-blue-900 transition-colors">Contact</a>
+                <Link to="/about" className="hover:text-blue-900 transition-colors">Contact</Link>
               </li>
             </ul>
           </div>

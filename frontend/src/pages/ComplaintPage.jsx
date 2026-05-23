@@ -6,27 +6,8 @@ function ComplaintPage() {
   const [issueType, setIssueType] = useState('');
 
   return (
-    <div className="complaint-page flex items-center justify-center min-h-screen px-4">
-      <header className="absolute inset-x-0 top-0 z-50">
-        <nav aria-label="Global" className="flex items-center justify-between p-6 lg:px-8">
-          <div className="flex lg:flex-1">
-            <Link to="/" className="-m-1.5 p-1.5">
-              <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500" alt="ResolveX logo" className="h-8 w-auto" />
-            </Link>
-          </div>
-          <div className="hidden lg:flex lg:gap-x-12">
-            <Link to="/" className="text-sm/6 font-semibold text-blue-900 hover:text-blue-800 transition-colors">Overview</Link>
-            <Link to="/complaint" className="text-sm/6 font-semibold text-blue-900 hover:text-blue-800 transition-colors">Reports</Link>
-            <Link to="/noticeboard" className="text-sm/6 font-semibold text-blue-900 hover:text-blue-800 transition-colors">Notice</Link>
-            <Link to="/about" className="text-sm/6 font-semibold text-blue-900 hover:text-blue-800 transition-colors">About</Link>
-          </div>
-          <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-            <Link to="/login" className="text-sm/6 font-semibold text-blue-900 hover:text-blue-800 transition-colors">Log in →</Link>
-          </div>
-        </nav>
-      </header>
-
-      <div className="form-card flex flex-col p-6 md:p-10 w-full max-w-3xl mt-24 mb-10">
+    <div className="complaint-page flex items-center justify-center min-h-screen px-4 pt-24">
+      <div className="form-card flex flex-col p-6 md:p-10 w-full max-w-3xl mt-6 mb-10">
         <div className="flex flex-row gap-2 items-center mb-6 border-b border-gray-200/50 pb-4">
           <svg className="fill-current text-red-600" xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px">
             <path d="M479.89-263q22.49 0 37.8-15.39 15.31-15.4 15.31-37.5Q533-338 517.79-354q-15.2-16-37.68-16t-37.8 15.89q-15.31 15.9-15.31 38 0 22.11 15.21 37.61 15.2 15.5 37.68 15.5ZM434.5-412h91v-282h-91v282ZM320-95 95-319.76V-640l224.76-225H640l225 224.76V-320L640.24-95H320Z" />
